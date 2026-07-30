@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "n8n-migrate"
+version = "1.0.0"
+description = "Reusable Python CLI for migrating assets between n8n instances."
+requires-python = ">=3.11"
+dependencies = [
+    "requests",
+    "typer",
+    "rich",
+    "keyring",
+    "prompt-toolkit"
+]
+
+[project.scripts]
+n8n-migrate = "n8n_migrate.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
